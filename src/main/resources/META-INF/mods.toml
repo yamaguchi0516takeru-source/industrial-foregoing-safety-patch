@@ -1,0 +1,20 @@
+modLoader="javafml"
+loaderVersion="[47,48)"
+license="All Rights Reserved"
+[[mods]]
+modId="ifsafety"
+version="0.2.0-dev"
+displayName="Industrial Foregoing Safety Patch"
+description="Development scaffold; no harvesting patch active yet."
+[[dependencies.ifsafety]]
+modId="industrialforegoing"
+mandatory=true
+versionRange="[3.5.20]"
+ordering="AFTER"
+side="BOTH"
+[[dependencies.ifsafety]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1]"
+ordering="NONE"
+side="BOTH"
