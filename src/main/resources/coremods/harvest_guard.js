@@ -19,6 +19,8 @@ function initializeCoreMod() {
  code.add(new MethodInsnNode(Opcodes.INVOKESTATIC,'java/util/Collections','emptyList','()Ljava/util/List;',false));
  code.add(new InsnNode(Opcodes.ARETURN));
  code.add(proceed);
+ code.add(new (Java.type('org.objectweb.asm.tree.FrameNode'))(Opcodes.F_SAME,0,null,0,null));
+ method.maxStack=Math.max(method.maxStack,2);
  method.instructions.insert(code);
  return method;
  }
