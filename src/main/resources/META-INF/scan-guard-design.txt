@@ -1,0 +1,1 @@
+Conservative experimental preflight: checks all chunks within horizontal +/-101 blocks before original scan. This may prevent harvesting near loaded-area boundaries. No forced loads. Not a final fix; scan budget and retry accounting remain unimplemented.
