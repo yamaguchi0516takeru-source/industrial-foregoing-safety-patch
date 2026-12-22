@@ -10,6 +10,7 @@ public final class HarvestGuard {
  private static long lastLog = Long.MIN_VALUE;
  public static boolean mayChop(Level level, Queue<?> queue) {
   if (!(level instanceof ServerLevel server)) return false;
+  if (server.getServer().getTickCount() < 200) return false;
   if (!(queue.peek() instanceof BlockPos pos)) return false;
   int cx = pos.getX() >> 4, cz = pos.getZ() >> 4;
   for(int x=cx-1;x<=cx+1;x++) for(int z=cz-1;z<=cz+1;z++) {
