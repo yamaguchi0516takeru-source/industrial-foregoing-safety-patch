@@ -14,7 +14,8 @@ public final class ScanGuard {
     private static final Logger LOG=LogUtils.getLogger();
     private static final int RETRY_TICKS=200, MAX_ENTRIES=4096, MAX_READS=4096;
     private static final Map<ServerLevel,LinkedHashMap<Long,Integer>> RETRY=new WeakHashMap<>();
-    private static final Map<Object,WeakReference<Level>> CACHE_WORLDS=new WeakHashMap<>();
+    private record CacheOwner(WeakReference<Level> level, WeakReference<Queue<?>> wood, WeakReference<Queue<?>> leaves) {}
+    private static final Map<Object,CacheOwner> CACHE_WORLDS=new WeakHashMap<>();
     private static long lastLog=Long.MIN_VALUE;
     private static boolean logged;
     private record Classifier(Method leaves,Method logs) {}
@@ -61,18 +62,27 @@ public final class ScanGuard {
         if(!mayScan(level,origin)) return false;
         Object previous=cache.get(origin);
         if(previous!=null) {
-            WeakReference<Level> owner=CACHE_WORLDS.get(previous);
-            if(owner==null || owner.get()!=level) cache.remove(origin);
+            CacheOwner owner=CACHE_WORLDS.get(previous);
+            if(owner==null || owner.level().get()!=level || owner.wood().get()==null || owner.leaves().get()==null) {
+                cache.remove(origin);
+            } else if(!headReady(level,owner.wood().get(),owner.leaves().get())) {
+                return false;
+            }
         }
         return true;
+    }
+
+    private static boolean headReady(Level level,Queue<?> wood,Queue<?> leaves) {
+        if(!leaves.isEmpty()) return HarvestGuard.mayProcessQueue(level,leaves);
+        return wood.isEmpty() || HarvestGuard.mayProcessQueue(level,wood);
     }
 
     @SuppressWarnings({"rawtypes","unchecked"})
     public static boolean publish(HashMap map,Object key,Object cache,Level level,Queue<?> wood,Queue<?> leaves) {
         if(wood.isEmpty() && leaves.isEmpty()) return false;
-        CACHE_WORLDS.put(cache,new WeakReference<>(level));
+        CACHE_WORLDS.put(cache,new CacheOwner(new WeakReference<>(level),new WeakReference<>(wood),new WeakReference<>(leaves)));
         map.put(key,cache);
-        return true;
+        return headReady(level,wood,leaves);
     }
 
     private static BoundedTreeScan.Kind read(ServerLevel server,BlockPos pos,Classifier cls) throws BoundedTreeScan.Deferred {
