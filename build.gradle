@@ -3,8 +3,15 @@ plugins {
  id 'net.minecraftforge.gradle' version '[6.0,6.2)'
 }
 group = 'local.ifsafety'
-version = '0.2.0-dev'
+version = '0.2.1-dev'
 java.toolchain.languageVersion = JavaLanguageVersion.of(17)
 minecraft { mappings channel: 'official', version: '1.20.1' }
 dependencies { minecraft 'net.minecraftforge:forge:1.20.1-47.4.10' }
 tasks.named('jar').configure { finalizedBy 'reobfJar' }
+
+tasks.register('scanSelfTest', JavaExec) {
+ dependsOn tasks.named('testClasses')
+ classpath = sourceSets.test.runtimeClasspath
+ mainClass = 'local.ifsafety.ScanSelfTest'
+}
+tasks.named('check').configure { dependsOn tasks.named('scanSelfTest') }

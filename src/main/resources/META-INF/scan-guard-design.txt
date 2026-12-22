@@ -1,1 +1,1 @@
-Conservative experimental preflight: checks all chunks within horizontal +/-101 blocks before original scan. This may prevent harvesting near loaded-area boundaries. No forced loads. Not a final fix; scan budget and retry accounting remain unimplemented.
+v0.2.1-dev: check actual visited positions only during tree scanning, abort before publishing if any required chunk is missing or 4096 unique positions have been read. Retry after 200 ticks. Harvest mutation retains conservative 3x3 chunk preflight. Runtime test required.

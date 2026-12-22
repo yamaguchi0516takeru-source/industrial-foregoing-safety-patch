@@ -3,9 +3,9 @@ loaderVersion="[47,48)"
 license="All Rights Reserved"
 [[mods]]
 modId="ifsafety"
-version="0.2.0-dev"
+version="0.2.1-dev"
 displayName="Industrial Foregoing Safety Patch"
-description="Development scaffold; no harvesting patch active yet."
+description="Experimental bounded tree scanning and chunk guards for Industrial Foregoing 3.5.20. Test on a backup world."
 [[dependencies.ifsafety]]
 modId="industrialforegoing"
 mandatory=true

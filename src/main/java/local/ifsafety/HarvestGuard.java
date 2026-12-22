@@ -8,10 +8,12 @@ import com.mojang.logging.LogUtils;
 public final class HarvestGuard {
  private static final Logger LOG = LogUtils.getLogger();
  private static long lastLog = Long.MIN_VALUE;
+ private static boolean logged;
  public static boolean mayChop(Level level, Queue<?> queue) {
-  if (!(level instanceof ServerLevel server)) return false;
+  if (!(level instanceof ServerLevel server) || queue == null || !server.getServer().isSameThread()) return false;
   if (server.getServer().getTickCount() < 200) return false;
   if (!(queue.peek() instanceof BlockPos pos)) return false;
+  if(!logged) { logged=true; LOG.info("IF Safety: harvest guard hook active"); }
   int cx = pos.getX() >> 4, cz = pos.getZ() >> 4;
   for(int x=cx-1;x<=cx+1;x++) for(int z=cz-1;z<=cz+1;z++) {
    if(server.getChunkSource().getChunkNow(x,z)==null) {
