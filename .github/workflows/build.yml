@@ -17,8 +17,23 @@ jobs:
           gradle-version: '8.8'
       - run: node --check src/main/resources/coremods/scan_guard.js && node --check src/main/resources/coremods/harvest_guard.js
       - run: gradle build --no-daemon
+      - name: Verify packaged resource metadata
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          from zipfile import ZipFile
+          jars = sorted(Path("build/libs").glob("*.jar"))
+          assert jars, "No built JAR"
+          for jar in jars:
+              with ZipFile(jar) as archive:
+                  metadata = json.loads(archive.read("pack.mcmeta"))
+                  assert metadata["pack"]["pack_format"] == 15, "Wrong Minecraft 1.20.1 pack format"
+                  assert metadata["pack"]["description"], "Missing description"
+                  print(f"Verified {jar.name}: pack.mcmeta (format 15)")
+          PY
       - uses: actions/upload-artifact@v4
         with:
-          name: ifsafety-0.2.1-dev-test-only
+          name: ifsafety-0.2.2-dev-test-only
           path: build/libs/*.jar
           if-no-files-found: error

@@ -1,6 +1,6 @@
-# v0.2.1-dev runtime acceptance checklist
+# v0.2.2-dev runtime acceptance checklist
 Use a disposable backup/copy, never the only copy of a world. Forge 47.4.10, IF 3.5.20, Titanium 3.8.32, Java 17.
-1. Verify Forge starts without coremod errors; Gradle success alone does not validate ASM application.
+1. Verify Forge starts without coremod errors and no missing-metadata warning for mod:ifsafety. Gradle success alone does not validate ASM application.
 2. After 200 server ticks, harvest a normal tree. Confirm logs contain "bounded tree scan hook active" and "harvest guard hook active". Compare drops, energy, harvest range and queue behavior with unpatched IF.
 3. Check trees near chunk boundaries with unloaded chunks; the scan must defer without forcing loads. Check other machines remain responsive.
 4. Load missing chunks and wait 200 ticks; verify harvest resumes and no empty cache persists.
